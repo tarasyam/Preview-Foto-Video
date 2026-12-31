@@ -1,162 +1,142 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tara Syam Photography</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #101010;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  text-align: center;
-  padding: 55px 20px 35px;
-}
-
-.logo {
-  font-size: 30px;
-  font-weight: bold;
-  letter-spacing: 5px;
-}
-
-.subtitle {
-  color: #999;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-top: 10px;
-}
-
-header p {
-  color: #aaa;
-  font-size: 14px;
-  margin-top: 25px;
-}
-
-.container {
-  max-width: 950px;
-  margin: auto;
-  padding: 20px;
-}
-
-.section-title {
-  font-size: 13px;
-  letter-spacing: 2px;
-  color: #aaa;
-  margin-bottom: 20px;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.album {
-  background: #1b1b1b;
-  border-radius: 10px;
-  overflow: hidden;
-  text-decoration: none;
-  color: white;
-}
-
-.album img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  display: block;
-}
-
-.album-info {
-  padding: 15px;
-}
-
-.album h3 {
-  font-size: 14px;
-  margin: 0 0 8px;
-}
-
-.album p {
-  color: #999;
-  font-size: 12px;
-  margin: 0;
-}
-
-.open {
-  display: block;
-  margin-top: 13px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: white;
-}
-
-footer {
-  text-align: center;
-  color: #777;
-  font-size: 11px;
-  padding: 50px 15px;
-}
-
-@media (max-width: 500px) {
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Preview Foto & Video — @tarasyam_</title>
+  <style>
+    :root { --bg:#0d0f12; --card:#161a20; --text:#f3f4f6; --muted:#9ca3af; --accent:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
+    header { max-width:1080px; margin:0 auto; padding:24px 16px 12px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
+    h1 { margin:0; font-size:20px; }
+    .sub { color:var(--muted); font-size:13px; }
+    .bar { display:flex; gap:8px; flex-wrap:wrap; }
+    button, a.btn { cursor:pointer; border:0; border-radius:10px; padding:10px 14px; font-weight:600; text-decoration:none; font-size:13px; }
+    .btn-primary { background:var(--accent); color:#111; }
+    .btn-ghost { background:#232832; color:var(--text); }
+    main { max-width:1080px; margin:0 auto; padding:12px 16px 64px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+    .card { background:var(--card); border-radius:12px; overflow:hidden; border:1px solid #232832; }
+    .thumb-wrap { position:relative; aspect-ratio:4/3; background:#101318; overflow:hidden; }
+    .thumb-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .wm { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+      color:rgba(255,255,255,.32); font-weight:800; letter-spacing:2px; transform:rotate(-18deg); font-size:16px; }
+    .body { padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
+    .title { font-size:14px; font-weight:600; }
+    .meta { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); }
+    .row { display:flex; gap:8px; }
+    .row > * { flex:1; text-align:center; padding:8px; font-size:12px; }
+    dialog { border:0; border-radius:14px; padding:0; max-width:90vw; background:#14181f; color:var(--text); }
+    dialog::backdrop { background:rgba(0,0,0,.75); }
+    dialog img { max-width:86vw; max-height:75vh; display:block; }
+    .dlg-bar { padding:10px 14px; display:flex; justify-content:space-between; align-items:center; }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div>
+      <h1>Preview Foto & Video — @tarasyam_</h1>
+      <div class="sub">Pilih item untuk pesan via WhatsApp, atau buka album Google Photos.</div>
+    </div>
+    <div class="bar">
+      <a class="btn btn-ghost" href="https://photos.google.com/" target="_blank" rel="noopener">Album Google Photos</a>
+      <button class="btn btn-primary" id="waBtn" type="button">Pesan WA (0)</button>
+    </div>
+  </header>
 
-<header>
-  <div class="logo">TARA SYAM</div>
-  <div class="subtitle">
-    PHOTOGRAPHY • PHOTO GALLERY
-  </div>
-  <p>Every moment has a story.</p>
-</header>
+  <main>
+    <div class="grid" id="grid"></div>
+  </main>
 
-<main class="container">
+  <dialog id="dlg">
+    <div class="dlg-bar">
+      <span id="dlgTitle"></span>
+      <button class="btn btn-ghost" id="dlgClose" type="button">Tutup</button>
+    </div>
+    <img id="dlgImg" alt="" />
+  </dialog>
 
-  <div class="section-title">
-    LATEST PHOTO ALBUMS
-  </div>
+  <script>
+    const WA_NUMBER = "6287838275525"; // Ganti nomor WA (format 62...)
+    const ITEMS = [
+      {
+        id: "RUN-001",
+        title: "GBK Loop — Finish Sprint",
+        driveId: "GANTI_DRIVE_FILE_ID_1",
+        albumUrl: "https://photos.google.com/share/GANTI_ALBUM_1"
+      },
+      {
+        id: "RUN-002",
+        title: "ALSUT Loop — Pace Group",
+        driveId: "GANTI_DRIVE_FILE_ID_2",
+        albumUrl: "https://photos.google.com/share/GANTI_ALBUM_2"
+      }
+    ];
 
-  <div class="gallery">
+    const selected = new Set();
+    const grid = document.getElementById("grid");
+    const waBtn = document.getElementById("waBtn");
+    const dlg = document.getElementById("dlg");
+    const dlgImg = document.getElementById("dlgImg");
+    const dlgTitle = document.getElementById("dlgTitle");
 
-    <a class="album"
-       href="https://photos.app.goo.gl/B9AVERcUga76uqDLA"
-       target="_blank">
+    const thumbUrl = (id) => `https://photos.app.goo.gl/B9AVERcUga76uqDLAid=${encodeURIComponent(id)}&sz=w1000`;
 
-      <img
-        src="https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?w=800"
-        alt="Running event">
+    function updateWa() {
+      waBtn.textContent = `Pesan WA (${selected.size})`;
+    }
 
-      <div class="album-info">
-        <h3>RUNNING EVENT</h3>
-        <p>Photo album • Google Photos</p>
-        <span class="open">OPEN ALBUM ↗</span>
-      </div>
+    ITEMS.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="thumb-wrap">
+          <img src="${thumbUrl(item.driveId)}" alt="${item.title}" loading="lazy" />
+          <div class="wm">@tarasyam_</div>
+        </div>
+        <div class="body">
+          <div class="title">${item.title}</div>
+          <div class="meta">
+            <span>${item.id}</span>
+            <label><input type="checkbox" data-id="${item.id}" /> Pilih</label>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost" type="button" data-preview="${item.id}">Preview</button>
+            <a class="btn btn-ghost" href="${item.albumUrl}" target="_blank" rel="noopener">Album</a>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
 
-    </a>
+    grid.addEventListener("change", (e) => {
+      if (e.target.matches('input[type="checkbox"]')) {
+        const id = e.target.dataset.id;
+        e.target.checked ? selected.add(id) : selected.delete(id);
+        updateWa();
+      }
+    });
 
-  </div>
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-preview]");
+      if (!btn) return;
+      const item = ITEMS.find((x) => x.id === btn.dataset.preview);
+      if (!item) return;
+      dlgTitle.textContent = `${item.id} — ${item.title}`;
+      dlgImg.src = thumbUrl(item.driveId);
+      dlg.showModal();
+    });
 
-</main>
+    document.getElementById("dlgClose").addEventListener("click", () => dlg.close());
 
-<footer>
-  © 2026 TARA SYAM PHOTOGRAPHY
-  <br><br>
-  CAPTURED WITH PASSION.
-</footer>
-
+    waBtn.addEventListener("click", () => {
+      const list = [...selected];
+      const text = list.length
+        ? `Halo @tarasyam_, saya mau pesan preview: ${list.join(", ")}`
+        : "Halo @tarasyam_, saya mau tanya katalog foto/video.";
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    });
+  </script>
 </body>
 </html>
