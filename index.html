@@ -5,138 +5,220 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Preview Foto & Video — @tarasyam_</title>
   <style>
-    :root { --bg:#0d0f12; --card:#161a20; --text:#f3f4f6; --muted:#9ca3af; --accent:#f59e0b; }
+    :root {
+      --bg:#0d0f12;
+      --card:#161a20;
+      --line:#252c37;
+      --text:#f3f4f6;
+      --muted:#9ca3af;
+      --accent:#f59e0b;
+    }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); }
-    header { max-width:1080px; margin:0 auto; padding:24px 16px 12px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; }
-    h1 { margin:0; font-size:20px; }
-    .sub { color:var(--muted); font-size:13px; }
-    .bar { display:flex; gap:8px; flex-wrap:wrap; }
-    button, a.btn { cursor:pointer; border:0; border-radius:10px; padding:10px 14px; font-weight:600; text-decoration:none; font-size:13px; }
+    body {
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+    header {
+      max-width:1040px;
+      margin:0 auto;
+      padding:28px 16px 14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      justify-content:space-between;
+      align-items:center;
+    }
+    h1 { margin:0; font-size:21px; letter-spacing:.2px; }
+    .sub { color:var(--muted); font-size:13px; margin-top:4px; }
+    .bar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    button, a.btn {
+      cursor:pointer;
+      border:0;
+      border-radius:10px;
+      padding:10px 14px;
+      font-weight:600;
+      text-decoration:none;
+      font-size:13px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+    }
     .btn-primary { background:var(--accent); color:#111; }
-    .btn-ghost { background:#232832; color:var(--text); }
-    main { max-width:1080px; margin:0 auto; padding:12px 16px 64px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
-    .card { background:var(--card); border-radius:12px; overflow:hidden; border:1px solid #232832; }
-    .thumb-wrap { position:relative; aspect-ratio:4/3; background:#101318; overflow:hidden; }
-    .thumb-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
-    .wm { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
-      color:rgba(255,255,255,.32); font-weight:800; letter-spacing:2px; transform:rotate(-18deg); font-size:16px; }
-    .body { padding:10px 12px; display:flex; flex-direction:column; gap:8px; }
-    .title { font-size:14px; font-weight:600; }
-    .meta { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); }
-    .row { display:flex; gap:8px; }
-    .row > * { flex:1; text-align:center; padding:8px; font-size:12px; }
-    dialog { border:0; border-radius:14px; padding:0; max-width:90vw; background:#14181f; color:var(--text); }
-    dialog::backdrop { background:rgba(0,0,0,.75); }
-    dialog img { max-width:86vw; max-height:75vh; display:block; }
-    .dlg-bar { padding:10px 14px; display:flex; justify-content:space-between; align-items:center; }
+    .btn-ghost { background:#222833; color:var(--text); border:1px solid var(--line); }
+    .btn-ghost.active { border-color:var(--accent); color:var(--accent); }
+    main { max-width:1040px; margin:0 auto; padding:8px 16px 64px; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:14px;
+    }
+    .card {
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:16px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .badge {
+      font-size:11px;
+      font-weight:700;
+      padding:4px 8px;
+      border-radius:999px;
+      background:#222833;
+      color:#e5e7eb;
+      border:1px solid var(--line);
+      white-space:nowrap;
+    }
+    .code { font-size:12px; color:var(--muted); }
+    .title { margin:4px 0 0; font-size:16px; font-weight:700; }
+    .desc { margin:0; font-size:13px; color:var(--muted); line-height:1.45; }
+    .foot {
+      margin-top:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      padding-top:10px;
+      border-top:1px solid var(--line);
+    }
+    .check {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:13px;
+      font-weight:600;
+      cursor:pointer;
+    }
+    .note {
+      margin-top:18px;
+      font-size:12px;
+      color:var(--muted);
+      background:#13171d;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px 14px;
+    }
   </style>
 </head>
 <body>
   <header>
     <div>
       <h1>Preview Foto & Video — @tarasyam_</h1>
-      <div class="sub">Pilih item untuk pesan via WhatsApp, atau buka album Google Photos.</div>
+      <div class="sub">Buka album Google Foto, centang event/paket yang diminati, lalu pesan via WhatsApp.</div>
     </div>
     <div class="bar">
-      <a class="btn btn-ghost" href="https://photos.google.com/" target="_blank" rel="noopener">Album Google Photos</a>
+      <button class="btn btn-ghost" id="clearBtn" type="button">Reset</button>
       <button class="btn btn-primary" id="waBtn" type="button">Pesan WA (0)</button>
     </div>
   </header>
 
   <main>
+    <div class="filters" id="filters">
+      <button class="btn btn-ghost active" data-type="ALL" type="button">Semua</button>
+      <button class="btn btn-ghost" data-type="FOTO" type="button">Foto</button>
+      <button class="btn btn-ghost" data-type="VIDEO" type="button">Video</button>
+    </div>
+
     <div class="grid" id="grid"></div>
+
+    <div class="note">
+      Catatan: Album preview di-host di Google Foto (watermark & resolusi preview sesuai pengaturan album). Untuk file resolusi penuh / bebas watermark, kirim kode album lewat WhatsApp.
+    </div>
   </main>
 
-  <dialog id="dlg">
-    <div class="dlg-bar">
-      <span id="dlgTitle"></span>
-      <button class="btn btn-ghost" id="dlgClose" type="button">Tutup</button>
-    </div>
-    <img id="dlgImg" alt="" />
-  </dialog>
-
   <script>
-    const WA_NUMBER = "6287838275525"; // Ganti nomor WA (format 62...)
-    const ITEMS = [
+    const WA_NUMBER = "6287838275525"; // Ganti nomor WA aktif (format 62..., tanpa + atau spasi)
+
+    const ALBUMS = [
+      
       {
-        id: "RUN-001",
-        title: "GBK Loop — Finish Sprint",
-        driveId: "GANTI_DRIVE_FILE_ID_1",
-        albumUrl: "https://photos.google.com/share/GANTI_ALBUM_1"
-      },
-      {
-        id: "RUN-002",
+        id: "ALSUT-LOOP",
+        type: "FOTO",
         title: "ALSUT Loop — Pace Group",
-        driveId: "GANTI_DRIVE_FILE_ID_2",
-        albumUrl: "https://photos.google.com/share/GANTI_ALBUM_2"
+        desc: "Cuplikan video & highlight pelari di rute Alam Sutera.",
+        albumUrl: "https://photos.google.com/share/GANTI_LINK_ALBUM_2"
       }
     ];
 
     const selected = new Set();
+    let activeType = "ALL";
+
     const grid = document.getElementById("grid");
     const waBtn = document.getElementById("waBtn");
-    const dlg = document.getElementById("dlg");
-    const dlgImg = document.getElementById("dlgImg");
-    const dlgTitle = document.getElementById("dlgTitle");
+    const clearBtn = document.getElementById("clearBtn");
+    const filters = document.getElementById("filters");
 
-    const thumbUrl = (id) => `https://photos.app.goo.gl/B9AVERcUga76uqDLAid=${encodeURIComponent(id)}&sz=w1000`;
-
-    function updateWa() {
+    function updateWaText() {
       waBtn.textContent = `Pesan WA (${selected.size})`;
     }
 
-    ITEMS.forEach((item) => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="thumb-wrap">
-          <img src="${thumbUrl(item.driveId)}" alt="${item.title}" loading="lazy" />
-          <div class="wm">@tarasyam_</div>
-        </div>
-        <div class="body">
-          <div class="title">${item.title}</div>
-          <div class="meta">
-            <span>${item.id}</span>
-            <label><input type="checkbox" data-id="${item.id}" /> Pilih</label>
+    function render() {
+      const list = ALBUMS.filter((a) => activeType === "ALL" || a.type === activeType);
+      grid.innerHTML = "";
+
+      list.forEach((item) => {
+        const checked = selected.has(item.id) ? "checked" : "";
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="top">
+            <div>
+              <div class="code">${item.id}</div>
+              <h2 class="title">${item.title}</h2>
+            </div>
+            <span class="badge">${item.type}</span>
           </div>
-          <div class="row">
-            <button class="btn btn-ghost" type="button" data-preview="${item.id}">Preview</button>
-            <a class="btn btn-ghost" href="${item.albumUrl}" target="_blank" rel="noopener">Album</a>
+          <p class="desc">${item.desc}</p>
+          <div class="foot">
+            <label class="check">
+              <input type="checkbox" data-id="${item.id}" ${checked} />
+              Pilih
+            </label>
+            <a class="btn btn-ghost" href="${item.albumUrl}" target="_blank" rel="noopener">Buka Google Foto</a>
           </div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
+        `;
+        grid.appendChild(card);
+      });
+    }
 
     grid.addEventListener("change", (e) => {
-      if (e.target.matches('input[type="checkbox"]')) {
-        const id = e.target.dataset.id;
-        e.target.checked ? selected.add(id) : selected.delete(id);
-        updateWa();
-      }
+      if (!e.target.matches('input[type="checkbox"]')) return;
+      const id = e.target.dataset.id;
+      e.target.checked ? selected.add(id) : selected.delete(id);
+      updateWaText();
     });
 
-    grid.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-preview]");
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-type]");
       if (!btn) return;
-      const item = ITEMS.find((x) => x.id === btn.dataset.preview);
-      if (!item) return;
-      dlgTitle.textContent = `${item.id} — ${item.title}`;
-      dlgImg.src = thumbUrl(item.driveId);
-      dlg.showModal();
+      activeType = btn.dataset.type;
+      filters.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+      render();
     });
 
-    document.getElementById("dlgClose").addEventListener("click", () => dlg.close());
+    clearBtn.addEventListener("click", () => {
+      selected.clear();
+      updateWaText();
+      render();
+    });
 
     waBtn.addEventListener("click", () => {
-      const list = [...selected];
-      const text = list.length
-        ? `Halo @tarasyam_, saya mau pesan preview: ${list.join(", ")}`
-        : "Halo @tarasyam_, saya mau tanya katalog foto/video.";
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      const picked = [...selected];
+      const msg = picked.length
+        ? `Halo @tarasyam_, saya mau pesan foto/video dari album: ${picked.join(", ")}.`
+        : "Halo @tarasyam_, saya mau tanya info album foto/video.";
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
+
+    render();
+    updateWaText();
   </script>
 </body>
 </html>
