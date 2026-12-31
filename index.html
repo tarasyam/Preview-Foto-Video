@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tara Syam Photography</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 55px 20px 35px;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 10px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 14px;
+  margin-top: 25px;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.album {
+  background: #1b1b1b;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: white;
+}
+
+.album img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.album-info {
+  padding: 15px;
+}
+
+.album h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.album p {
+  color: #999;
+  font-size: 12px;
+  margin: 0;
+}
+
+.open {
+  display: block;
+  margin-top: 13px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 11px;
+  padding: 50px 15px;
+}
+
+@media (max-width: 500px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">TARA SYAM</div>
+  <div class="subtitle">
+    PHOTOGRAPHY • PHOTO GALLERY
+  </div>
+  <p>Every moment has a story.</p>
+</header>
+
+<main class="container">
+
+  <div class="section-title">
+    LATEST PHOTO ALBUMS
+  </div>
+
+  <div class="gallery">
+
+    <a class="album"
+       href="https://photos.app.goo.gl/B9AVERcUga76uqDLA"
+       target="_blank">
+
+      <img
+        src="https://images.unsplash.com/photo-1533561052604-c3beb6d55b8d?w=800"
+        alt="Running event">
+
+      <div class="album-info">
+        <h3>RUNNING EVENT</h3>
+        <p>Photo album • Google Photos</p>
+        <span class="open">OPEN ALBUM ↗</span>
+      </div>
+
+    </a>
+
+  </div>
+
+</main>
+
+<footer>
+  © 2026 TARA SYAM PHOTOGRAPHY
+  <br><br>
+  CAPTURED WITH PASSION.
+</footer>
+
+</body>
+</html>
